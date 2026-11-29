@@ -457,7 +457,7 @@ function newRoom(rid) {
 }
 
 let poolId = 1;
-let whitelist = ["bonziworld.kr", "file.garden", "imgur.com", "imgflip.com", "uguu.se", "imagebam.com", "pixhost.cc", "ibb.co", "directupload.eu", "tenor.com", "upload.bonziworld.kr", "klipy.com"];
+let whitelist = ["bonziworld.kr", "file.garden", "imgur.com", "imgflip.com", "uguu.se", "catbox.moe", "imagebam.com", "pixhost.cc", "ibb.co", "directupload.eu", "tenor.com", "upload.bonziworld.kr", "klipy.com"];
 // Exact host or a real subdomain of a whitelisted domain. Plain endsWith() is
 // unsafe: "evilcatbox.moe" ends with "catbox.moe".
 function hostAllowed(host) {
