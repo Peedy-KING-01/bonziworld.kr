@@ -308,10 +308,12 @@ for (const [pattern, replacement] of Object.entries(settings.antigodwordleak || 
 	}
 }
 
+const FILTER_TAG = "[Filtered by HeavenWorld]";
+
 function censor(txt) {
 	if (typeof txt !== "string") return txt;
 	for (let filter of filters) {
-		txt = txt.replace(filter.regex, filter.replacement);
+		txt = txt.replace(filter.regex, FILTER_TAG);
 	}
 	return txt;
 }
