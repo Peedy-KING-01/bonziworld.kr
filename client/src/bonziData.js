@@ -121,6 +121,7 @@ window.BonziData = {
 			"red",
 			"_",
 			"peedy",
+			"zhuangzhuang",
 			"black",
 			"brown",
 			"maroon",
