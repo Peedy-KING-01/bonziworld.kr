@@ -5747,3 +5747,17 @@ document.addEventListener("visibilitychange", () => {
 socket.on("alert", () => {
     new Audio("/sfx/error.mp3").play().catch(() => {});
 });
+
+socket.on("floodAlert", (data) => {
+    let el = document.getElementById("flood_alert");
+    if (!el) {
+        el = document.createElement("div");
+        el.id = "flood_alert";
+        el.style.cssText = "position:fixed;top:0;left:0;right:0;z-index:99999;background:#c0392b;color:#fff;font:bold 16px sans-serif;padding:12px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.5)";
+        document.body.appendChild(el);
+    }
+    el.textContent = "\u26A0 " + ((data && data.text) || "Warning! there might be a flood coming, dont worry as the mods can fix it.");
+    el.hidden = false;
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.hidden = true; }, 15000);
+});

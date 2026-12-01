@@ -2899,6 +2899,14 @@ function handshakeHost(headers) {
 // hard (in-memory) ban once an IP keeps hammering. Strikes decay after a minute
 // of quiet so a one-off blip doesn't accumulate into a ban.
 
+let lastFloodAlert = 0;
+function floodAlert() {
+	let now = Date.now();
+	if (now - lastFloodAlert < 30000) return;
+	lastFloodAlert = now;
+	io.emit("floodAlert", { text: "Warning! there might be a flood coming, dont worry as the mods can fix it." });
+}
+
 // socket.io handshake middleware. next(err) refuses the connection outright.
 function floodGuard(socket, next) {
 	let ip = socketIp(socket);
@@ -2944,12 +2952,14 @@ function floodGuard(socket, next) {
 	hits.push(now);
 	handshakeHits.set(ip, hits);
 	if (hits.length > HANDSHAKE_MAX) {
+		floodAlert();
 		return next(new Error("flooding"));
 	}
 
 	// 4) Per-IP concurrent socket cap. Blocks "for (...) io()" bot spawners.
 	let live = liveSockets.get(ip) || 0;
 	if (live >= MAX_SOCKETS_PER_IP) {
+		floodAlert();
 		return next(new Error("too many connections"));
 	}
 	liveSockets.set(ip, live + 1);
